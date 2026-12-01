@@ -9,7 +9,6 @@ if (isset($_SESSION['username'])) {
 }
 ?>
 
-
 <div class="header-index">
   <a style="text-decoration: none; display: flex; align-items: center; gap: 12px;" href="../../../frontend/index.php">
     <img height="50px" width="50px" src="../../../frontend/assets/logoCostafreda.png" alt="Logo" />
@@ -22,7 +21,7 @@ if (isset($_SESSION['username'])) {
     </div>
   <?php elseif ($showButtons == false): ?>
 
-    <?php if (($_SESSION['tipus_usuari']) === 'empresa'): ?>
+    <?php if (($_SESSION['rol']) === 'empresa'): ?>
       <div>Botto prova</div>
     <?php endif ?>
     <!-- DESPLEGABLE DEL PERFIL -->

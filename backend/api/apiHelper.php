@@ -1,5 +1,5 @@
 <?php
-define('API_BASE_URL', 'http://localhost/borsa-treball/backend-api/api');
+define('API_BASE_URL', 'http://localhost/backend/api');
 
 // Envia una petició HTTP cURL cap a l'API REST
 function fer_peticio_api($endpoint, $metode = 'GET', $dades = null, $token = null)
@@ -16,7 +16,7 @@ function fer_peticio_api($endpoint, $metode = 'GET', $dades = null, $token = nul
   curl_setopt($ch, CURLOPT_CUSTOMREQUEST, $metode);
   curl_setopt($ch, CURLOPT_HTTPHEADER, $headers);
 
-  if ($dades !== null) {
+  if (!empty($dades)) {
     $payload = json_encode($dades);
     curl_setopt($ch, CURLOPT_POSTFIELDS, $payload);
   }
@@ -37,6 +37,7 @@ function fer_peticio_api($endpoint, $metode = 'GET', $dades = null, $token = nul
 
   return [
     'code' => $http_code,
-    'body' => json_decode($resposta, true)
+    'body' => json_decode($resposta, true),
+    'raw'  => $resposta
   ];
 }

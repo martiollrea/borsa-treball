@@ -122,7 +122,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
   if ($insercioCorrecta) {
     unset($_SESSION['errors'], $_SESSION['old_input']);
     $_SESSION['username'] = $username;
-    $_SESSION['tipus_usuari'] = $tipus;
+    $_SESSION['rol'] = $tipus;
 
     header("Location: ../../frontend/index.php?status=success");
     exit();
@@ -142,6 +142,6 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
     exit();
   }
 } else {
-  header("Location: ../frontend/pages/forms/register.php");
+  header("Location: ../../frontend/pages/forms/register.php");
   exit();
 }

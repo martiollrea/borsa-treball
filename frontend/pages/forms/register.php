@@ -19,22 +19,6 @@ $tipus = ($tipus === 'empresa') ? 'empresa' : 'alumne';
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Borsa Treball</title>
   <link rel="stylesheet" href="../../styles/style.css">
-  <style>
-    .error-msg {
-      color: #dc3545;
-      font-size: 0.85rem;
-      display: block;
-    }
-
-    .alert-danger {
-      color: #721c24;
-      background-color: #f8d7da;
-      border: 1px solid #f5c6cb;
-      padding: 0.75rem 1.25rem;
-      margin-bottom: 1rem;
-      border-radius: 0.25rem;
-    }
-  </style>
 </head>
 
 <body>
@@ -79,7 +63,8 @@ $tipus = ($tipus === 'empresa') ? 'empresa' : 'alumne';
 
           <div class='form-group'>
             <label>Cognoms</label>
-            <input type="text" name="cognoms" class="form-control" value="<?= htmlspecialchars($old['cognoms'] ?? '') ?>">
+            <input type="text" name="cognoms" class="form-control"
+              value="<?= htmlspecialchars($old['cognoms'] ?? '') ?>">
             <?php if (isset($errors['cognoms'])): ?>
               <span class="error-msg"><?= $errors['cognoms'] ?></span>
             <?php endif; ?>
@@ -89,7 +74,8 @@ $tipus = ($tipus === 'empresa') ? 'empresa' : 'alumne';
         <div class="form-row">
           <div class="form-group">
             <label>Data de naixement</label>
-            <input type="date" name="data_naixement" class='form-control' value="<?= htmlspecialchars($old['data_naixement'] ?? '') ?>">
+            <input type="date" name="data_naixement" class='form-control'
+              value="<?= htmlspecialchars($old['data_naixement'] ?? '') ?>">
             <?php if (isset($errors['data_naixement'])): ?>
               <span class="error-msg"><?= $errors['data_naixement'] ?></span>
             <?php endif; ?>
@@ -97,7 +83,8 @@ $tipus = ($tipus === 'empresa') ? 'empresa' : 'alumne';
 
           <div class="form-group">
             <label>Telèfon</label>
-            <input type="text" name="telefon" class="form-control" value="<?= htmlspecialchars($old['telefon'] ?? '') ?>">
+            <input type="text" name="telefon" class="form-control"
+              value="<?= htmlspecialchars($old['telefon'] ?? '') ?>">
             <?php if (isset($errors['telefon'])): ?>
               <span class="error-msg"><?= $errors['telefon'] ?></span>
             <?php endif; ?>
@@ -106,7 +93,8 @@ $tipus = ($tipus === 'empresa') ? 'empresa' : 'alumne';
 
         <div class="form-group">
           <label>Correu Electrònic</label>
-          <input type="email" name="email" class="form-control" value="<?= htmlspecialchars($old['email'] ?? '') ?>">
+          <input type="email" name="email" class="form-control"
+            value="<?= htmlspecialchars($old['email'] ?? '') ?>">
           <?php if (isset($errors['email'])): ?>
             <span class="error-msg"><?= $errors['email'] ?></span>
           <?php endif; ?>
@@ -114,7 +102,8 @@ $tipus = ($tipus === 'empresa') ? 'empresa' : 'alumne';
 
         <div class="form-group">
           <label>Població</label>
-          <input type="text" name="poblacio" class="form-control" value="<?= htmlspecialchars($old['poblacio'] ?? '') ?>">
+          <input type="text" name="poblacio" class="form-control"
+            value="<?= htmlspecialchars($old['poblacio'] ?? '') ?>">
           <?php if (isset($errors['poblacio'])): ?>
             <span class="error-msg"><?= $errors['poblacio'] ?></span>
           <?php endif; ?>
@@ -122,7 +111,8 @@ $tipus = ($tipus === 'empresa') ? 'empresa' : 'alumne';
 
         <div class="form-group">
           <label>Contrasenya</label>
-          <input type="password" name="password" class="form-control" value="<?= htmlspecialchars($old['password'] ?? '') ?>">
+          <input type="password" name="password" class="form-control"
+            value="<?= htmlspecialchars($old['password'] ?? '') ?>">
           <?php if (isset($errors['password'])): ?>
             <span class="error-msg"><?= $errors['password'] ?></span>
           <?php endif; ?>
@@ -130,7 +120,8 @@ $tipus = ($tipus === 'empresa') ? 'empresa' : 'alumne';
 
         <div class="form-group">
           <label>Confirmar contrasenya</label>
-          <input type="password" name="repetir_password" class="form-control" value="<?= htmlspecialchars($old['repetir_password'] ?? '') ?>">
+          <input type="password" name="repetir_password" class="form-control"
+            value="<?= htmlspecialchars($old['repetir_password'] ?? '') ?>">
           <?php if (isset($errors['repetir_password'])): ?>
             <span class="error-msg"><?= $errors['repetir_password'] ?></span>
           <?php endif; ?>
@@ -141,7 +132,8 @@ $tipus = ($tipus === 'empresa') ? 'empresa' : 'alumne';
         <!-- EMPRESA -->
         <div class="form-group">
           <label>Nom Empresa</label>
-          <input type="text" name="username" class="form-control" value="<?= htmlspecialchars($old['username'] ?? '') ?>">
+          <input type="text" name="username" class="form-control"
+            value="<?= htmlspecialchars($old['username'] ?? '') ?>">
           <?php if (isset($errors['username'])): ?>
             <span class="error-msg"><?= $errors['username'] ?></span>
           <?php endif; ?>
@@ -150,7 +142,8 @@ $tipus = ($tipus === 'empresa') ? 'empresa' : 'alumne';
         <div class="form-row">
           <div class="form-group">
             <label>Telèfon</label>
-            <input type="text" name="telefon" class="form-control" value="<?= htmlspecialchars($old['telefon'] ?? '') ?>">
+            <input type="text" name="telefon" class="form-control"
+              value="<?= htmlspecialchars($old['telefon'] ?? '') ?>">
             <?php if (isset($errors['telefon'])): ?>
               <span class="error-msg"><?= $errors['telefon'] ?></span>
             <?php endif; ?>
@@ -158,7 +151,8 @@ $tipus = ($tipus === 'empresa') ? 'empresa' : 'alumne';
 
           <div class="form-group">
             <label>Correu Electrònic</label>
-            <input type="email" name="email" class="form-control" value="<?= htmlspecialchars($old['email'] ?? '') ?>">
+            <input type="email" name="email" class="form-control"
+              value="<?= htmlspecialchars($old['email'] ?? '') ?>">
             <?php if (isset($errors['email'])): ?>
               <span class="error-msg"><?= $errors['email'] ?></span>
             <?php endif; ?>
@@ -187,7 +181,8 @@ $tipus = ($tipus === 'empresa') ? 'empresa' : 'alumne';
 
         <div class="form-group">
           <label>Contrasenya</label>
-          <input type="password" name="password" class="form-control" value="<?= htmlspecialchars($old['password'] ?? '') ?>">
+          <input type="password" name="password" class="form-control"
+            value="<?= htmlspecialchars($old['password'] ?? '') ?>">
           <?php if (isset($errors['password'])): ?>
             <span class="error-msg"><?= $errors['password'] ?></span>
           <?php endif; ?>
@@ -195,7 +190,8 @@ $tipus = ($tipus === 'empresa') ? 'empresa' : 'alumne';
 
         <div class="form-group">
           <label>Repetir contrasenya</label>
-          <input type="password" name="repetir_password" class="form-control" value="<?= htmlspecialchars($old['repetir_password'] ?? '') ?>">
+          <input type="password" name="repetir_password" class="form-control"
+            value="<?= htmlspecialchars($old['repetir_password'] ?? '') ?>">
           <?php if (isset($errors['repetir_password'])): ?>
             <span class="error-msg"><?= $errors['repetir_password'] ?></span>
           <?php endif; ?>

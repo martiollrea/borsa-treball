@@ -3,7 +3,7 @@ if (session_status() === PHP_SESSION_NONE) {
   session_start();
 }
 
-
+$endpoint = "/selects/getUsuari.php";
 
 if ($_SERVER["REQUEST_METHOD"] == "POST") {
   $username = $_POST["username"] ?? '';
@@ -14,27 +14,32 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     exit();
   }
 
-  require_once '../api/selects/getUsuari.php';
+  $dades = ["username" => $username, "password" => $password];
 
-  if ($selectCorrecte && $dades) {
-    $usernameBBDD = $dades['nom_usuari'];
-    $passwordBBDD = $dades['contrasenya_hash'];
-    $rol = $dades['rol'];
+  require_once '../api/apiHelper.php';
 
-    if (password_verify($password, $passwordBBDD)) {
-      $_SESSION['tipus_usuari'] = $rol;
-      $_SESSION['username'] = $usernameBBDD;
-      $_SESSION['tokenSecret'] = bin2hex(random_bytes(32));
+  $respostaApi = fer_peticio_api($endpoint, "POST", $dades);
 
-      header("Location: ../../frontend/index.php");
-      exit();
-    } else {
-      header("Location: ../../frontend/pages/forms/login.php?error=" . urlencode("Credencials Incorrectes"));
-      exit();
-    }
-  } else {
-    header("Location: ../frontend/pages/forms/login.php?error=" . urldecode("Credencials Incorrectes"));
+  if ($respostaApi["code"] === 200 && isset($respostaApi["body"])) {
+
+    $body = $respostaApi["body"];
+
+    $_SESSION['rol'] = $body["rol"];
+    $_SESSION['username'] = $body["username"];
+    $_SESSION['tokenSecret'] = $body["token"];
+    $_SESSION['id'] = $body["id"];
+
+    header("Location: ../../frontend/index.php");
     exit();
+  } else {
+    // DIAGNÒSTIC TEMPORAL:
+    echo "<pre>";
+    var_dump($respostaApi);
+    var_dump("Body:" . $respostaApi["body"]);
+    echo "</pre>";
+    exit();
+    // header("Location: ../../frontend/pages/forms/login.php?error=" . urlencode("Credencials Incorrectes"));
+    // exit();
   }
 } else {
   header("Location: ../../frontend/pages/forms/login.php");

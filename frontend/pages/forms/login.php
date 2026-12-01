@@ -31,7 +31,7 @@
         <input type="password" name="password" class="form-control" required>
       </div>
       <?php if (isset($_GET['error'])) {
-        echo '<p style="color:red"> error <p>';
+        echo "<p style='color:red'> ", $_GET['error'], " <p>";
         unset($_GET['error']);
       } ?>
       <div class="form-actions">
