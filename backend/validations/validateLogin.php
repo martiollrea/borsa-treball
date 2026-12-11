@@ -32,14 +32,8 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     header("Location: ../../frontend/index.php");
     exit();
   } else {
-    // DIAGNÒSTIC TEMPORAL:
-    echo "<pre>";
-    var_dump($respostaApi);
-    var_dump("Body:" . $respostaApi["body"]);
-    echo "</pre>";
+    header("Location: ../../frontend/pages/forms/login.php?error=" . urlencode("Credencials Incorrectes"));
     exit();
-    // header("Location: ../../frontend/pages/forms/login.php?error=" . urlencode("Credencials Incorrectes"));
-    // exit();
   }
 } else {
   header("Location: ../../frontend/pages/forms/login.php");

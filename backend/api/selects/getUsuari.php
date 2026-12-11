@@ -24,7 +24,7 @@ $username = trim($dades['username'] ?? '');
 $password = trim($dades['password'] ?? '');
 
 // 2. Validem que hagin enviat les dades obligatòries
-if (empty($username) || empty($password)) {
+if (empty($username) && empty($password)) {
   http_response_code(400); // 400 Bad Request
   echo json_encode(["status" => "error", "message" => "Cal indicar l'usuari i la contrasenya."]);
   exit;
