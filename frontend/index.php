@@ -15,7 +15,21 @@ $path = "./";
 <body>
 
   <!-- ENCAPÇALAT COMPARTIT -->
-  <?php require_once 'assets/shared/header.php'; ?>
+  <?php require_once 'assets/shared/header.php';
+
+
+
+  require_once '../backend/api/authHelper.php';
+  require_once '../backend/api/apiHelper.php';
+
+
+  $endpointOfertes = "/selects/getOfertes.php";
+
+
+  $getOfertes = fer_peticio_api($endpointOfertes, "GET");
+  $ofertes = $getOfertes["body"]["ofertes"];
+
+  ?>
 
   <!-- 1. SECCIÓ HERO (Amb Cercador i Cridada a l'Acció) -->
   <section class="hero-section">
@@ -74,7 +88,7 @@ $path = "./";
         <h2>Ofertes de Treball Destacades</h2>
         <p class="section-subtitle">Últimes oportunitats publicades per les nostres empreses col·laboradores</p>
       </div>
-      <span class="total-ofertes">6 ofertes disponibles</span>
+      <span class="total-ofertes"><?php echo sizeof($ofertes)?> ofertes disponibles</span>
     </div>
 
     <!-- Filtres ràpids per etiquetes -->
@@ -89,78 +103,39 @@ $path = "./";
     <!-- Graella de Targetes d'Oferta -->
     <div class="grid-ofertes">
 
-      <!-- OFERTA 1 -->
-      <article class="card-oferta">
-        <div class="card-content-simple">
-          <div class="card-company-header">
-            <h3 class="titol-oferta">Desenvolupador Web Front-End</h3>
+
+      <!-- OFERTA Dinamica -->
+      <?php if (sizeof($ofertes) <= 0){
+        $ofertes = "Actualment no tenim ofertes disponibles";
+        echo "<p>".$ofertes."</p>";
+
+      
+      }else{
+      foreach ($ofertes as $oferta): ?>
+
+        <article class="card-oferta">
+          <div class="card-content-simple">
+            <div class="card-company-header">
+              <h3 class="titol-oferta"><?= htmlspecialchars($oferta["titol"]) ?></h3>
+            </div>
+
+            <div class="requisits-generals">
+              <span class="tag tag-blue"><?= htmlspecialchars($oferta["titol"]) ?></span>
+              <span class="tag tag-default">HTML5 & CSS3</span>
+              <span class="tag tag-default">PHP</span>
+            </div>
+
+            <p class="detall-oferta">
+              <?= htmlspecialchars($oferta["descripcio"]) ?>
+            </p>
           </div>
 
-          <div class="requisits-generals">
-            <span class="tag tag-blue">Grau DAW / DAM</span>
-            <span class="tag tag-default">HTML5 & CSS3</span>
-            <span class="tag tag-default">PHP</span>
+          <div class="card-footer">
+            <span class="data-oferta">📅 <?= htmlspecialchars($oferta["data_publicacio"]) ?></span>
+            <a href="../../frontend/details/oferta-detail.php" class="button primary button-sm">Veure detall →</a>
           </div>
-
-          <p class="detall-oferta">
-            Cerquem un desenvolupador web amb experiència per unir-se al nostre equip i treballar en projectes
-            innovadors.
-          </p>
-        </div>
-
-        <div class="card-footer">
-          <span class="data-oferta">📅 Publicat el 24/09/2026</span>
-          <a href="../../frontend/details/oferta-detail.php" class="button primary button-sm">Veure detall →</a>
-        </div>
-      </article>
-
-      <!-- OFERTA 2 -->
-      <article class="card-oferta">
-        <div class="card-content-simple">
-          <div class="card-company-header">
-            <h3 class="titol-oferta">Administratiu / va Comptable</h3>
-          </div>
-
-          <div class="requisits-generals">
-            <span class="tag tag-blue">CFGS Administració</span>
-            <span class="tag tag-default">Domini Excel</span>
-          </div>
-
-          <p class="detall-oferta">
-            Gestionar la comptabilitat diària, atenció a clients i proveïdors. Es requereix capacitat d'organització.
-          </p>
-        </div>
-
-        <div class="card-footer">
-          <span class="data-oferta">📅 Publicat el 22/09/2026</span>
-          <a href="../../frontend/details/oferta-detail.php" class="button primary button-sm">Veure detall →</a>
-        </div>
-      </article>
-
-      <!-- OFERTA 3 -->
-      <article class="card-oferta">
-        <div class="card-content-simple">
-          <div class="card-company-header">
-            <h3 class="titol-oferta">Tècnic/a de Xarxes i Sistemes</h3>
-          </div>
-
-          <div class="requisits-generals">
-            <span class="tag tag-blue">CFGS ASIR</span>
-            <span class="tag tag-default">Linux</span>
-            <span class="tag tag-default">Cisco</span>
-          </div>
-
-          <p class="detall-oferta">
-            Manteniment d'infraestructures de xarxa, servidors i resolució d'incidències tècniques de primer nivell.
-          </p>
-        </div>
-
-        <div class="card-footer">
-          <span class="data-oferta">📅 Publicat el 20/09/2026</span>
-          <a href="../../frontend/details/oferta-detail.php" class="button primary button-sm">Veure detall →</a>
-        </div>
-      </article>
-
+        </article>
+      <?php endforeach; }?>
     </div>
   </main>
 
