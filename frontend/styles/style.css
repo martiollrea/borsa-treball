@@ -68,9 +68,6 @@
 *::before,
 *::after {
   box-sizing: border-box;
-}
-
-* {
   margin: 0;
   padding: 0;
 }
@@ -79,6 +76,22 @@ body {
   font-family: var(--font-family);
   color: var(--text-dark);
   background-color: var(--bg-body);
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+/* 1. Evita que el contenidor principal o el formulari s'encongeixin dins del flex del body */
+body>main,
+body>form,
+body>div:not(.site-footer) {
+  width: 100%;
+}
+
+/* 2. Empeny el footer cap a baix de tot */
+.site-footer {
+  width: 100%;
+  margin-top: auto;
 }
 
 .container {
@@ -381,6 +394,35 @@ body {
   gap: 1.25rem;
 }
 
+.form-footer {
+  width: 100%;
+  margin-top: 0.75rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--border-light);
+  /* Fa servir el color de vora del teu tema */
+  text-align: center;
+  font-size: 0.9rem;
+}
+
+.form-footer p {
+  margin: 0;
+  color: var(--text-muted);
+  /* Fa servir el color de text secundari del teu tema */
+}
+
+.form-footer a {
+  color: var(--cyan-primary);
+  /* Fa servir el blau/cian principal dels teus botons */
+  font-weight: 600;
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+.form-footer a:hover {
+  color: var(--cyan-primary-hover);
+  text-decoration: underline;
+}
+
 .form-group {
   display: flex;
   flex-direction: column;
@@ -529,9 +571,11 @@ textarea.form-control {
 
 .form-actions {
   display: flex;
-  justify-content: center;
+  flex-direction: column;
+  /* Posa els botons a dalt i el text a sota */
+  align-items: center;
   gap: 0.75rem;
-  margin-top: 1rem;
+  margin-top: 1.5rem;
 }
 
 .form-actions .button {

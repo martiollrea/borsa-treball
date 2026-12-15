@@ -10,7 +10,7 @@
 
 <body>
   <?php
-  require_once '../../assets/shared/header.php';
+  //require_once '../../assets/shared/header.php';
   ?>
 
   <div class="form-container">
@@ -39,9 +39,17 @@
           <a class="button secondary" href="../../index.php">Cancel·lar</a>
           <button class="button primary">Iniciar Sessió</button>
         </div>
+
+        <div class="form-footer">
+          <p>Encara no tens compte? <a href="register.php">Registra't aquí</a></p>
+        </div>
       </div>
     </form>
   </div>
+
+  <?php
+  require_once '../../assets/shared/footer.php';
+  ?>
 
 </body>
 

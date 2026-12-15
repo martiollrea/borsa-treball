@@ -208,6 +208,11 @@ $tipus = ($tipus === 'empresa') ? 'empresa' : 'alumne';
 
     </form>
   </div>
+
+  <?php
+  require_once '../../assets/shared/footer.php';
+  ?>
+
 </body>
 
 </html>
