@@ -1632,3 +1632,229 @@ textarea.form-control {
   color: var(--text-muted);
   font-weight: 500;
 }
+
+/* ==========================================================================
+   17. PÀGINA DE PERFIL I GESTIÓ DEL CV (ALUMNE)
+   ========================================================================== */
+.alert-success {
+  background-color: #d1fae5;
+  color: #047857;
+  border: 1px solid #a7f3d0;
+  padding: 0.9rem 1.25rem;
+  border-radius: 10px;
+  font-weight: 600;
+  margin-bottom: 1.5rem;
+}
+
+.profile-layout {
+  display: grid;
+  grid-template-columns: 320px 1fr;
+  gap: 2rem;
+  align-items: start;
+}
+
+/* Sidebar Esquerra */
+.profile-summary-card {
+  background-color: #ffffff;
+  border: 1px solid var(--border-light);
+  border-top: 5px solid var(--cyan-primary);
+  border-radius: 16px;
+  padding: 2rem 1.5rem;
+  text-align: center;
+  box-shadow: var(--shadow-sm);
+  position: sticky;
+  top: 1.5rem;
+}
+
+.profile-avatar-large {
+  width: 96px;
+  height: 96px;
+  border-radius: 50%;
+  background-color: var(--cyan-primary);
+  color: #ffffff;
+  font-size: 2.5rem;
+  font-weight: 800;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 1rem auto;
+  border: 4px solid var(--cyan-secondary);
+  box-shadow: 0 4px 12px rgba(8, 145, 178, 0.25);
+}
+
+.profile-name {
+  font-size: 1.35rem;
+  color: var(--text-dark);
+  margin-bottom: 0.35rem;
+}
+
+.profile-role {
+  font-size: 0.9rem;
+  color: var(--cyan-primary);
+  font-weight: 600;
+  margin-bottom: 0.5rem;
+  line-height: 1.4;
+}
+
+.profile-location {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  margin-bottom: 1rem;
+}
+
+/* Barra de progrés / completitud */
+.completion-wrapper {
+  text-align: left;
+}
+
+.completion-header {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.85rem;
+  margin-bottom: 0.4rem;
+  color: var(--text-muted);
+}
+
+.completion-header strong {
+  color: var(--cyan-primary);
+}
+
+.progress-bar-bg {
+  width: 100%;
+  height: 8px;
+  background-color: var(--cyan-secondary);
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.progress-bar-fill {
+  height: 100%;
+  background-color: var(--cyan-primary);
+  border-radius: 999px;
+}
+
+/* Columna Dreta: Targetes de Secció */
+.profile-main {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.profile-card {
+  background-color: #ffffff;
+  border: 1px solid var(--border-light);
+  border-top: 4px solid var(--cyan-primary);
+  border-radius: 14px;
+  padding: 1.75rem;
+  box-shadow: var(--shadow-sm);
+}
+
+.profile-card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1.25rem;
+  padding-bottom: 0.75rem;
+  border-bottom: 1px solid var(--border-light);
+}
+
+.profile-card-header h3 {
+  font-size: 1.15rem;
+  color: var(--text-dark);
+  margin: 0;
+}
+
+.btn-edit-toggle {
+  background-color: var(--cyan-light);
+  color: var(--cyan-primary);
+  border: 1px solid var(--cyan-secondary-hover);
+  padding: 0.35rem 0.85rem;
+  border-radius: 8px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.btn-edit-toggle:hover {
+  background-color: var(--cyan-primary);
+  color: #ffffff;
+}
+
+.info-grid-2 {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1.25rem;
+}
+
+.social-links-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 1.25rem;
+}
+
+/* Caixa del fitxer CV PDF */
+.cv-file-box {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background-color: var(--bg-body);
+  border: 1px dashed var(--cyan-border);
+  padding: 1rem 1.25rem;
+  border-radius: 10px;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.cv-file-info {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+}
+
+.cv-icon {
+  font-size: 1.8rem;
+}
+
+/* Llista de Formació i Experiència */
+.timeline-list {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.timeline-item {
+  padding-left: 1rem;
+  border-left: 3px solid var(--cyan-secondary);
+}
+
+.timeline-item h4 {
+  font-size: 1.05rem;
+  color: var(--text-dark);
+  margin-bottom: 0.2rem;
+}
+
+.edit-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.6rem;
+  margin-top: 0.5rem;
+}
+
+/* Responsive del Perfil */
+@media (max-width: 850px) {
+  .profile-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .profile-summary-card {
+    position: static;
+  }
+}
+
+@media (max-width: 600px) {
+  .info-grid-2 {
+    grid-template-columns: 1fr;
+  }
+}

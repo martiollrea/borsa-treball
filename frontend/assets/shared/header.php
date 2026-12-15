@@ -38,7 +38,7 @@ if (isset($_SESSION['username'])) {
           <span>Hola, <strong><?php echo htmlspecialchars($_SESSION['username'] ?? 'Usuari'); ?></strong></span>
         </div>
         <hr class="dropdown-divider">
-        <a href="" class="dropdown-item profile-item">
+        <a href="../frontend/pages/perfil.php" class="dropdown-item profile-item">
           Administrar perfil
         </a>
         <hr class="dropdown-divider">
