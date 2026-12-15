@@ -1,6 +1,6 @@
 <?php
 require_once '../corsHelper.php';
-require_once '../../configs/DataBaseConnection.php';
+require_once __DIR__ . '../../configs/DataBaseConnection.php';
 require_once '../authHelper.php';
 
 

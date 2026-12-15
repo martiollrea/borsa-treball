@@ -27,7 +27,9 @@ $path = "./";
 
 
   $getOfertes = fer_peticio_api($endpointOfertes, "GET");
-  $ofertes = $getOfertes["body"]["ofertes"];
+  
+  $ofertes = $getOfertes["body"]["ofertes"] ?? [];
+  
 
   ?>
 

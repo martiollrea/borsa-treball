@@ -10,7 +10,7 @@ if (isset($_SESSION['username'])) {
 ?>
 
 <div class="header-index">
-  <a style="text-decoration: none; display: flex; align-items: center; gap: 12px;" href="../../../frontend/index.php">
+  <a style="text-decoration: none; display: flex; align-items: center; gap: 12px;" href="../../index.php">
     <img height="50px" width="50px" src="../../../frontend/assets/logoCostafreda.png" alt="Logo" />
     <h1 style="margin: 0;">Borsa Treball</h1>
   </a>
